@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Simple Render App</title>
+</head>
+
+<body>
+
+  <h2>User Registration</h2>
+
+  <input id="name" placeholder="Name">
+  <input id="email" placeholder="Email">
+  <button onclick="register()">Register</button>
+
+  <h3>Registered Users</h3>
+  <button onclick="loadUsers()">Load Users</button>
+
+  <ul id="list"></ul>
+
+  <script>
+
+    async function register() {
+
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+
+      const res = await fetch("/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email })
+      });
+
+      const data = await res.json();
+      alert(data.message);
+    }
+
+    async function loadUsers() {
+
+      const res = await fetch("/users");
+      const users = await res.json();
+
+      const list = document.getElementById("list");
+      list.innerHTML = "";
+
+      users.forEach(u => {
+        const li = document.createElement("li");
+        li.textContent = `${u.name} - ${u.email}`;
+        list.appendChild(li);
+      });
+    }
+
+  </script>
+
+</body>
+
+</html>
